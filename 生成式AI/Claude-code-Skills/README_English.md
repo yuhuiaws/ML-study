@@ -4,23 +4,8 @@ A collection of Claude Code skills for deploying and training large language mod
 
 ## Skills Overview
 
-### Published Inference Benchmarks: inference-reference
-
-[Download inference-reference.skill](./inference-reference.skill?raw=1) to find published measurements for a model, GPU, and workload. It searches only the [SGLang Cookbook](https://cookbook.sglang.io/) and [SemiAnalysis InferenceX](https://inferencex.semianalysis.com/). The report cites the original records, explains differences in test conditions, and identifies missing metrics. It separates serving speed from task accuracy: a text-only run of a vision model is not an image benchmark. It does not predict performance in your environment.
-
-**Install:** From the download directory, unpack the ZIP-format `.skill` and install its pinned parsers. You need Python 3.10+, Node.js 18+, and npm, but no GPU, AWS credentials, or model weights.
-
-```bash
-mkdir -p "$HOME/.claude/skills"
-unzip inference-reference.skill -d "$HOME/.claude/skills"
-cd "$HOME/.claude/skills/inference-reference"
-npm ci --ignore-scripts --no-audit --no-fund
-python3 scripts/reference.py doctor
-```
-
-**Example prompt:** “Use inference-reference to find published single-image benchmarks for Qwen2.5-VL-7B-Instruct on H100. Report visual question-answering accuracy, time to first token, and output throughput separately. Flag any missing metrics.”
-
-Each lookup saves `report.md`, `matches.json`, and the source snapshots in a new local directory. To verify them offline, run `python3 scripts/reference.py verify --bundle <run-directory>`.
+* [inference-reference.skill](./inference-reference.skill?raw=1) ------ Finds published inference benchmarks for the customer's model and GPU in the SGLang Cookbook and SemiAnalysis InferenceX.
+  * Example: “Please use the inference-reference skill. What public benchmark results are available for running the H3 text-to-video model on H200 GPUs?”
 
 ### SGLang Deployment Skills
 
