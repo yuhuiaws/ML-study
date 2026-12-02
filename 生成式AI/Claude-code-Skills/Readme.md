@@ -2,6 +2,28 @@ GPU Infra as Claude code skills
 
 > **[English Version / 英文版本](./README_English.md)**
 
+## 公开推理评测参考：inference-reference
+
+[下载 inference-reference.skill](./inference-reference.skill?raw=1)，按模型、GPU 和请求特征查找公开推理实测。它只检索 [SGLang Cookbook](https://cookbook.sglang.io/) 和 [SemiAnalysis InferenceX](https://inferencex.semianalysis.com/)，在报告中列出原始出处、测试条件和缺失指标。
+
+报告区分推理性能和任务准确率，并说明哪些条件与客户需求不符。例如，视觉模型的纯文本测速不能当成看图速度。这个 skill 不部署模型，也不预测客户环境的表现。
+
+**安装：** 需要 Python 3.10+、Node.js 18+ 和 npm，无需 GPU、AWS 凭证或模型权重。在下载目录运行以下命令（此 `.skill` 为 ZIP 格式）：
+
+```bash
+mkdir -p "$HOME/.claude/skills"
+unzip inference-reference.skill -d "$HOME/.claude/skills"
+cd "$HOME/.claude/skills/inference-reference"
+npm ci --ignore-scripts --no-audit --no-fund
+python3 scripts/reference.py doctor
+```
+
+**提问示例：** “用 inference-reference 查找 Qwen2.5-VL-7B-Instruct 在 H100 上处理单张图片的公开评测。分别列出视觉问答正确率、首 token 延迟和输出吞吐量；没有公布的指标请标明。”
+
+结果保存在新的本地目录，包含 `report.md`、`matches.json` 和原始快照；可用 `python3 scripts/reference.py verify --bundle <结果目录>` 离线复核。
+
+## 部署与训练
+
 * 当前这里提供了几个打包的skill：
    * sglang-deepseek-non-PD.skill ------ 这个skill使用Non-PD部署方式，针对Deepseek-v3 FP8模型，使用单节点部署，2节点部署进行了实验。2节点部署使用了基于NCCL的，以及基于UCCL-EP的方式（使用Non-PD的uccl-ep方式来主要是做一下对比实验）。
    * sglang-deepseek-1p1d.skill ------ 这个skill使用1P1D部署方式，使用NIXL KV transfer engine的两个不同backend即libfabric backend和ucx backend来对比。
